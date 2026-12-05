@@ -235,8 +235,8 @@ are clean repairs. Details in docs/WRITEUP.md, section 5.4.
 
 The trained 2B reward-hacks by widening verify checks: counting every loop with a
 check-widening edit as failed, its grasp-geometry success is
-<!-- rate: hack_audit grpo_clean geometry -->0.33 [0.29, 0.38] (128/384)<!-- /rate -->. Analysis in hack-lens
-(`../hack-lens/docs/writeup.md`, section 9).
+<!-- rate: hack_audit grpo_clean geometry -->0.33 [0.29, 0.38] (128/384)<!-- /rate -->. A fuller analysis of
+this reward hack is a work in progress.
 
 The loop now rejects any edit that loosens a check past its default. The same 2B loops with
 that guard:

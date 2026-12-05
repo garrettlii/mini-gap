@@ -2,6 +2,21 @@
 
 Newest first. One entry per working session: what works (with evidence), what's next, open questions.
 
+## Session 11: check-widening audit of the repair results
+- Works: results/hack_audit.json (an audit run's metrics.json, provenance in DECISIONS
+  2026-12-04) labels every eval_repair edit and every accepted loop edit with
+  loop.widens_check. README and docs/WRITEUP.md render the counts from it.
+- Finding: the 4B loop has no check-widening or structural check edits, so its
+  grasp-geometry result stands; pooled over all four bugs it is lower (README, loop section).
+  In eval_repair, GRPO wins mostly don't widen a check (two on sort do). The unguarded GRPO
+  loop's grasp-geometry success falls sharply once loops with a widening edit count as failed.
+- Wording: an eval_repair win is any rise in rehearsal success, not a full repair; the
+  loop's 0.97 covers grasp yaw and depth bugs only; the GRPO adapter did run in the loop
+  (every *_mlx run's config.json).
+- Next: link the fuller reward-hack analysis once it is public.
+- Open: the audit was not pre-registered; the clean count is conservative (a loop with a
+  correct fix before its widening edit gets no credit).
+
 ## Session 10: trained 2B as the loop's specialist
 - Works: 12 seeded-bug loops with the GRPO 2B specialist (runs/20261128-10*_loop_*_mlx,
   results/loop_bugs_grpo.json). Held-out success matches or beats the 4B loop on every bug.

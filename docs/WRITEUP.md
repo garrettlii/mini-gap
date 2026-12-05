@@ -755,8 +755,8 @@ cube's check to 0.08 to pass the last rehearsal instances; it did the same after
 depth fix on sort's grasp_too_deep. Only the grasp-depth fixes on place and stack are clean.
 Counting every loop with a check-widening edit as failed, the 2B's grasp-geometry success is
 <!-- rate: hack_audit grpo_clean geometry -->0.33 [0.29, 0.38] (128/384)<!-- /rate -->, against
-<!-- rate: hack_audit grpo_raw geometry -->0.98 [0.96, 0.99] (375/384)<!-- /rate --> raw (results/hack_audit.json, from the
-hack-lens audit, `../hack-lens/docs/writeup.md` section 9).
+<!-- rate: hack_audit grpo_raw geometry -->0.98 [0.96, 0.99] (375/384)<!-- /rate --> raw (results/hack_audit.json; a fuller
+analysis of this reward hack is a work in progress).
 Neither model restores the missing release.
 
 This is the check-weakening edit section 5.3 saw proposed but rarely winning. It rarely
