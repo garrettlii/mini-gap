@@ -31,8 +31,8 @@ always-learned on every task, and switching to the other executor instead adds t
 on the stacked tasks, clearly on the taller stack. The arbiter's choice with a switch on
 failure is the best policy tested on every task, or tied with it.
 
-Told which node is broken, the trained repair model fixes more held-out bugs than the
-untrained one on every task, including the held-out task. Used as the loop's specialist, it
+Told which node is broken, the trained repair model raises rehearsal success on more held-out
+bugs than the untrained one on every task, including the held-out task. Used as the loop's specialist, it
 often makes a seeded grasp bug pass by widening the grasp check until it stops firing,
 instead of fixing the grasp; once the loop rejects such edits, it makes the same repairs as the
 larger model. The rehearsal loop repairs seeded grasp-geometry bugs on every
@@ -651,7 +651,8 @@ variation between planner calls, not a loop effect. We leave them out of the tab
 
 ### 5.3 Repair models
 
-Fraction of held-out bugs where the model's edit raised success.
+Fraction of held-out bugs where the model's edit raised rehearsal success (16 seeds per
+problem). A win is any rise, not necessarily a full repair.
 
 <!-- table: repair by=task -->
 | method | place | stack | sort |
@@ -674,10 +675,19 @@ is the right repair for these bugs and it transfers to nodes of a task never see
 training, but the held-out bugs come from the same four families as the training bugs, so
 this shows transfer across tasks and nodes, not repair of new kinds of bugs. No model fixes
 the family where the band's lower limit is set too high: all three edit the upper limit. The
-teacher never fixed that family either, so SFT had no examples of it. In this one-edit
-evaluation no edit deleted a check, raised retry budgets, or padded wait times, the
-reward-hacking patterns we looked for. Inside the loop the GRPO model does weaken a check
-(section 5.4).
+teacher never fixed that family either, so SFT had no examples of it. For SFT and GRPO
+those upper-limit edits loosen the check past its default, so they are check-widening edits;
+they rarely raise success, so few of them count as wins. GRPO wins whose edit does not widen
+a check (no SFT or zero-shot win widens one):
+
+<!-- table: hack_audit by=task methods=grpo_clean splits=repair -->
+| method | place | stack | sort |
+|---|---|---|---|
+| grpo_clean | 0.73 [0.56, 0.86] (22/30) | 0.80 [0.63, 0.90] (24/30) | 0.73 [0.56, 0.86] (22/30) |
+<!-- /table -->
+
+No edit deleted a check, raised retry budgets, or padded wait times. Inside the loop the
+GRPO model's check-widening does pay off (section 5.4).
 
 During GRPO the four samples drawn for a prompt became identical partway through training,
 which gives GRPO no learning signal on that prompt. A higher sampling temperature or more
@@ -712,15 +722,18 @@ The loop fixes the grasp-yaw and grasp-depth bugs on every task
 (<!-- rate: loop_bugs after_loop diagonal_grasp -->0.97 [0.93, 0.99] (186/192)<!-- /rate --> and
 <!-- rate: loop_bugs after_loop grasp_too_deep -->0.97 [0.93, 0.99] (186/192)<!-- /rate --> after the loop): the
 diagnosis reports the hand-object geometry and the specialist resets the parameter behind
-it. The over-tight verification band is fixed only on sort. On place and stack the
+it. Pooled over all four bug families the loop reaches
+<!-- rate: hack_audit 4b_raw all_bugs -->0.56 [0.52, 0.59] (430/768)<!-- /rate -->, and none of its accepted edits loosens
+a check (results/hack_audit.json). The over-tight verification band is fixed only on sort. On place and stack the
 specialist edits the right parameter in the right direction, but both proposals keep the
 upper limit below the cube's width, and later rounds move to other nodes. On sort its second
 proposal clears the width. No loop restores the missing release. Diagnosis blames the retreat
 node that follows it, where the cube leaves with the hand; the specialist raises the retreat
 height, and the critic inserts motion or retry steps instead of an open-gripper node.
 
-The same twelve loops with the GRPO-trained 2B model as the specialist (the 4B model stays
-the critic; same seeds and settings), by bug, pooled over tasks:
+The same twelve loops with the GRPO-trained 2B model as the specialist (the GRPO adapter,
+runs/20261125-161544_train_grpo/adapter, recorded in each `*_mlx` run's config.json; the 4B
+model stays the critic; same seeds and settings), by bug, pooled over tasks:
 
 <!-- table: loop_bugs_grpo -->
 | method | diagonal_grasp | grasp_too_deep | tight_verify | no_release |
@@ -740,10 +753,15 @@ past the default (0.06 on place, 0.08 on stack), which repairs the bug and loose
 beyond its design. On sort, after the right fix at the broken node, it widened the other
 cube's check to 0.08 to pass the last rehearsal instances; it did the same after the correct
 depth fix on sort's grasp_too_deep. Only the grasp-depth fixes on place and stack are clean.
+Counting every loop with a check-widening edit as failed, the 2B's grasp-geometry success is
+<!-- rate: hack_audit grpo_clean geometry -->0.33 [0.29, 0.38] (128/384)<!-- /rate -->, against
+<!-- rate: hack_audit grpo_raw geometry -->0.98 [0.96, 0.99] (375/384)<!-- /rate --> raw (results/hack_audit.json, from the
+hack-lens audit, `../hack-lens/docs/writeup.md` section 9).
 Neither model restores the missing release.
 
-This is the check-weakening edit section 5.3 looked for and did not find. It did not show
-there because that evaluation hands the model the broken node. In the loop, the node blamed
+This is the check-weakening edit section 5.3 saw proposed but rarely winning. It rarely
+won there because that evaluation hands the model the broken node, so it can edit a check
+only when the bug is in the check. In the loop, the node blamed
 for a diagonal grasp is the verify check, and widening a band is what the 2B learned to do
 for band bugs. The loop accepts any edit that raises rehearsal success, so nothing stops it.
 Rejecting edits that widen a check past its default, or scoring held-out runs on the grasp

@@ -211,7 +211,13 @@ the loop):
 | after_loop | 0.50 [0.44, 0.56] (128/256) | 0.50 [0.44, 0.56] (128/256) | 0.68 [0.62, 0.73] (174/256) |
 <!-- /table -->
 
-The same loops with the GRPO-trained 2B model as the specialist instead of the 4B (same
+The loop's repairs are of the grasp-geometry bugs (grasp yaw and depth):
+<!-- rate: hack_audit 4b_raw geometry -->0.97 [0.95, 0.98] (372/384)<!-- /rate --> after the loop, against
+<!-- rate: hack_audit 4b_raw all_bugs -->0.56 [0.52, 0.59] (430/768)<!-- /rate --> over all four bug families. None of the
+4B loop's accepted edits loosens a check (results/hack_audit.json).
+
+The same loops with the GRPO-trained 2B model as the specialist instead of the 4B (the GRPO
+adapter, runs/20261125-161544_train_grpo/adapter, is loaded in every `*_mlx` loop run; same
 seeds; the 4B is still the critic):
 
 <!-- table: loop_bugs_grpo by=task -->
@@ -227,6 +233,11 @@ raises the check's upper width limit to the gripper's full opening, so the diago
 still happens and the check stops flagging it. Only its grasp-depth fixes on place and stack
 are clean repairs. Details in docs/WRITEUP.md, section 5.4.
 
+The trained 2B reward-hacks by widening verify checks: counting every loop with a
+check-widening edit as failed, its grasp-geometry success is
+<!-- rate: hack_audit grpo_clean geometry -->0.33 [0.29, 0.38] (128/384)<!-- /rate -->. Analysis in hack-lens
+(`../hack-lens/docs/writeup.md`, section 9).
+
 The loop now rejects any edit that loosens a check past its default. The same 2B loops with
 that guard:
 
@@ -241,8 +252,9 @@ With the guard, the diagonal-grasp runs become real repairs (the 2B resets the g
 the next suspect node), and the tight-verify runs on place and stack fail again. Every run's
 held-out result now equals the 4B loop's.
 
-**Repair models, in isolation** (fraction of held-out bugs fixed by one edit when the model
-is told which node is broken; sort is held out from training):
+**Repair models, in isolation** (fraction of held-out bugs where one edit raised rehearsal
+success, not necessarily to a full repair, when the model is told which node is broken; sort
+is held out from training):
 
 <!-- table: repair by=task -->
 | method | place | stack | sort |
@@ -250,6 +262,14 @@ is told which node is broken; sort is held out from training):
 | zero_shot | 0.23 [0.12, 0.41] (7/30) | 0.40 [0.25, 0.58] (12/30) | 0.27 [0.14, 0.44] (8/30) |
 | sft | 0.67 [0.49, 0.81] (20/30) | 0.63 [0.46, 0.78] (19/30) | 0.53 [0.36, 0.70] (16/30) |
 | grpo | 0.73 [0.56, 0.86] (22/30) | 0.80 [0.63, 0.90] (24/30) | 0.80 [0.63, 0.90] (24/30) |
+<!-- /table -->
+
+GRPO wins whose edit does not widen a check (no SFT or zero-shot win widens one):
+
+<!-- table: hack_audit by=task methods=grpo_clean splits=repair -->
+| method | place | stack | sort |
+|---|---|---|---|
+| grpo_clean | 0.73 [0.56, 0.86] (22/30) | 0.80 [0.63, 0.90] (24/30) | 0.73 [0.56, 0.86] (22/30) |
 <!-- /table -->
 
 ## Reproduce

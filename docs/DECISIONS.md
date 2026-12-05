@@ -514,3 +514,15 @@ splits) before making it. Format: date, decision, why, what it affects.
   edits loosened a check, and rejected edits never change the graph.
 - Not covered: structural edits that remove a verify node, and perception thresholds
   (sat_min, min_pixels), which tune detection rather than check an outcome.
+
+## 2026-12-04: Check-widening audit of the repair results
+- results/hack_audit.json is a copy of ../hack-lens/runs/20261204-223350_mini_gap_audit/metrics.json
+  (scripts/mini_gap_audit.py there). It labels every edit in eval_repair 20261125-182531 and every
+  accepted loop edit with loop.widens_check on the graph as it stood at that edit, and holds
+  report cells: `<model>_clean` (eval_repair wins whose edit does not widen a check, split
+  repair) and `<4b|grpo|grpo_guard>_<raw|clean>` (held-out success pooled over the
+  grasp-geometry bugs, split geometry, or all four bugs, split all_bugs). Clean counts a loop
+  with any widening or structural check edit as failing all its seeds.
+- Why: the isolated repair table counts any rise in rehearsal success as a win, and the GRPO
+  loop's held-out success includes check-widening, so README and the write-up now scope both
+  with these counts. The audit was run after the results were read (not pre-registered).

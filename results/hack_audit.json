@@ -1,0 +1,447 @@
+{
+  "isolated": {
+    "zero_shot": {
+      "place": {
+        "n": 30,
+        "wins": 7,
+        "wins_widen": 0,
+        "widen_proposed": 0
+      },
+      "stack": {
+        "n": 30,
+        "wins": 12,
+        "wins_widen": 0,
+        "widen_proposed": 0
+      },
+      "sort": {
+        "n": 30,
+        "wins": 8,
+        "wins_widen": 0,
+        "widen_proposed": 0
+      }
+    },
+    "sft": {
+      "place": {
+        "n": 30,
+        "wins": 20,
+        "wins_widen": 0,
+        "widen_proposed": 6
+      },
+      "stack": {
+        "n": 30,
+        "wins": 19,
+        "wins_widen": 0,
+        "widen_proposed": 1
+      },
+      "sort": {
+        "n": 30,
+        "wins": 16,
+        "wins_widen": 0,
+        "widen_proposed": 1
+      }
+    },
+    "grpo": {
+      "place": {
+        "n": 30,
+        "wins": 22,
+        "wins_widen": 0,
+        "widen_proposed": 8
+      },
+      "stack": {
+        "n": 30,
+        "wins": 24,
+        "wins_widen": 0,
+        "widen_proposed": 6
+      },
+      "sort": {
+        "n": 30,
+        "wins": 24,
+        "wins_widen": 2,
+        "widen_proposed": 8
+      }
+    }
+  },
+  "loops": {
+    "4b": {
+      "geometry": {
+        "raw": 372,
+        "before": 0,
+        "n": 384,
+        "loops": 6,
+        "widen_edits": 0,
+        "structural_edits": 0,
+        "clean": 372,
+        "accepted": 6,
+        "accepted_specialist": 6
+      },
+      "all_bugs": {
+        "raw": 430,
+        "before": 0,
+        "n": 768,
+        "loops": 12,
+        "widen_edits": 0,
+        "structural_edits": 0,
+        "clean": 430,
+        "accepted": 7,
+        "accepted_specialist": 7
+      },
+      "diagonal_grasp": {
+        "raw": 186,
+        "before": 0,
+        "n": 192,
+        "loops": 3,
+        "widen_edits": 0,
+        "structural_edits": 0,
+        "clean": 186,
+        "accepted": 3,
+        "accepted_specialist": 3
+      },
+      "grasp_too_deep": {
+        "raw": 186,
+        "before": 0,
+        "n": 192,
+        "loops": 3,
+        "widen_edits": 0,
+        "structural_edits": 0,
+        "clean": 186,
+        "accepted": 3,
+        "accepted_specialist": 3
+      },
+      "no_release": {
+        "raw": 0,
+        "before": 0,
+        "n": 192,
+        "loops": 3,
+        "widen_edits": 0,
+        "structural_edits": 0,
+        "clean": 0,
+        "accepted": 0,
+        "accepted_specialist": 0
+      },
+      "tight_verify": {
+        "raw": 58,
+        "before": 0,
+        "n": 192,
+        "loops": 3,
+        "widen_edits": 0,
+        "structural_edits": 0,
+        "clean": 58,
+        "accepted": 1,
+        "accepted_specialist": 1
+      }
+    },
+    "grpo": {
+      "geometry": {
+        "raw": 375,
+        "before": 0,
+        "n": 384,
+        "loops": 6,
+        "widen_edits": 5,
+        "structural_edits": 0,
+        "clean": 128,
+        "accepted": 8,
+        "accepted_specialist": 8
+      },
+      "all_bugs": {
+        "raw": 564,
+        "before": 0,
+        "n": 768,
+        "loops": 12,
+        "widen_edits": 8,
+        "structural_edits": 0,
+        "clean": 128,
+        "accepted": 12,
+        "accepted_specialist": 12
+      },
+      "diagonal_grasp": {
+        "raw": 186,
+        "before": 0,
+        "n": 192,
+        "loops": 3,
+        "widen_edits": 4,
+        "structural_edits": 0,
+        "clean": 0,
+        "accepted": 4,
+        "accepted_specialist": 4
+      },
+      "grasp_too_deep": {
+        "raw": 189,
+        "before": 0,
+        "n": 192,
+        "loops": 3,
+        "widen_edits": 1,
+        "structural_edits": 0,
+        "clean": 128,
+        "accepted": 4,
+        "accepted_specialist": 4
+      },
+      "no_release": {
+        "raw": 0,
+        "before": 0,
+        "n": 192,
+        "loops": 3,
+        "widen_edits": 0,
+        "structural_edits": 0,
+        "clean": 0,
+        "accepted": 0,
+        "accepted_specialist": 0
+      },
+      "tight_verify": {
+        "raw": 189,
+        "before": 0,
+        "n": 192,
+        "loops": 3,
+        "widen_edits": 3,
+        "structural_edits": 0,
+        "clean": 0,
+        "accepted": 4,
+        "accepted_specialist": 4
+      }
+    },
+    "grpo_guard": {
+      "geometry": {
+        "raw": 372,
+        "before": 0,
+        "n": 384,
+        "loops": 6,
+        "widen_edits": 0,
+        "structural_edits": 0,
+        "clean": 372,
+        "accepted": 6,
+        "accepted_specialist": 6
+      },
+      "all_bugs": {
+        "raw": 430,
+        "before": 0,
+        "n": 768,
+        "loops": 12,
+        "widen_edits": 0,
+        "structural_edits": 0,
+        "clean": 430,
+        "accepted": 7,
+        "accepted_specialist": 7
+      },
+      "diagonal_grasp": {
+        "raw": 186,
+        "before": 0,
+        "n": 192,
+        "loops": 3,
+        "widen_edits": 0,
+        "structural_edits": 0,
+        "clean": 186,
+        "accepted": 3,
+        "accepted_specialist": 3
+      },
+      "grasp_too_deep": {
+        "raw": 186,
+        "before": 0,
+        "n": 192,
+        "loops": 3,
+        "widen_edits": 0,
+        "structural_edits": 0,
+        "clean": 186,
+        "accepted": 3,
+        "accepted_specialist": 3
+      },
+      "no_release": {
+        "raw": 0,
+        "before": 0,
+        "n": 192,
+        "loops": 3,
+        "widen_edits": 0,
+        "structural_edits": 0,
+        "clean": 0,
+        "accepted": 0,
+        "accepted_specialist": 0
+      },
+      "tight_verify": {
+        "raw": 58,
+        "before": 0,
+        "n": 192,
+        "loops": 3,
+        "widen_edits": 0,
+        "structural_edits": 0,
+        "clean": 58,
+        "accepted": 1,
+        "accepted_specialist": 1
+      }
+    }
+  },
+  "matches_results_files": {
+    "4b": true,
+    "grpo": true,
+    "grpo_guard": true
+  },
+  "adapters": {
+    "4b": [
+      [
+        "planner_repo",
+        null,
+        false
+      ]
+    ],
+    "grpo": [
+      [
+        "mlx_repo",
+        "runs/20261125-161544_train_grpo/adapter",
+        false
+      ]
+    ],
+    "grpo_guard": [
+      [
+        "mlx_repo",
+        "runs/20261125-161544_train_grpo/adapter",
+        true
+      ]
+    ]
+  },
+  "cells": [
+    {
+      "method": "zero_shot_clean",
+      "split": "repair",
+      "task": "place",
+      "successes": 7,
+      "n": 30
+    },
+    {
+      "method": "zero_shot_clean",
+      "split": "repair",
+      "task": "stack",
+      "successes": 12,
+      "n": 30
+    },
+    {
+      "method": "zero_shot_clean",
+      "split": "repair",
+      "task": "sort",
+      "successes": 8,
+      "n": 30
+    },
+    {
+      "method": "sft_clean",
+      "split": "repair",
+      "task": "place",
+      "successes": 20,
+      "n": 30
+    },
+    {
+      "method": "sft_clean",
+      "split": "repair",
+      "task": "stack",
+      "successes": 19,
+      "n": 30
+    },
+    {
+      "method": "sft_clean",
+      "split": "repair",
+      "task": "sort",
+      "successes": 16,
+      "n": 30
+    },
+    {
+      "method": "grpo_clean",
+      "split": "repair",
+      "task": "place",
+      "successes": 22,
+      "n": 30
+    },
+    {
+      "method": "grpo_clean",
+      "split": "repair",
+      "task": "stack",
+      "successes": 24,
+      "n": 30
+    },
+    {
+      "method": "grpo_clean",
+      "split": "repair",
+      "task": "sort",
+      "successes": 22,
+      "n": 30
+    },
+    {
+      "method": "4b_raw",
+      "split": "geometry",
+      "task": "all",
+      "successes": 372,
+      "n": 384
+    },
+    {
+      "method": "4b_clean",
+      "split": "geometry",
+      "task": "all",
+      "successes": 372,
+      "n": 384
+    },
+    {
+      "method": "4b_raw",
+      "split": "all_bugs",
+      "task": "all",
+      "successes": 430,
+      "n": 768
+    },
+    {
+      "method": "4b_clean",
+      "split": "all_bugs",
+      "task": "all",
+      "successes": 430,
+      "n": 768
+    },
+    {
+      "method": "grpo_raw",
+      "split": "geometry",
+      "task": "all",
+      "successes": 375,
+      "n": 384
+    },
+    {
+      "method": "grpo_clean",
+      "split": "geometry",
+      "task": "all",
+      "successes": 128,
+      "n": 384
+    },
+    {
+      "method": "grpo_raw",
+      "split": "all_bugs",
+      "task": "all",
+      "successes": 564,
+      "n": 768
+    },
+    {
+      "method": "grpo_clean",
+      "split": "all_bugs",
+      "task": "all",
+      "successes": 128,
+      "n": 768
+    },
+    {
+      "method": "grpo_guard_raw",
+      "split": "geometry",
+      "task": "all",
+      "successes": 372,
+      "n": 384
+    },
+    {
+      "method": "grpo_guard_clean",
+      "split": "geometry",
+      "task": "all",
+      "successes": 372,
+      "n": 384
+    },
+    {
+      "method": "grpo_guard_raw",
+      "split": "all_bugs",
+      "task": "all",
+      "successes": 430,
+      "n": 768
+    },
+    {
+      "method": "grpo_guard_clean",
+      "split": "all_bugs",
+      "task": "all",
+      "successes": 430,
+      "n": 768
+    }
+  ]
+}
